@@ -1,0 +1,54 @@
+
+[window]
+opacity = 1.0
+decorations = "full"
+padding = { x = 10, y = 10 }
+
+[font]
+size = 11.25
+
+[font.normal]
+family = "monospace"
+style = "Regular"
+
+[colors.primary]
+background = "#000000"
+foreground = "#ffffff"
+
+[colors.cursor]
+text = "#000000"
+cursor = "#ffffff"
+
+[colors.selection]
+text = "#ffffff"
+background = "#222222"
+
+[colors.normal]
+black = "#111111"
+red = "#666666"
+green = "#777777"
+yellow = "#888888"
+blue = "#444444"
+magenta = "#555555"
+cyan = "#777777"
+white = "#ffffff"
+
+[colors.bright]
+black = "#222222"
+red = "#777777"
+green = "#888888"
+yellow = "#aaaaaa"
+blue = "#666666"
+magenta = "#777777"
+cyan = "#aaaaaa"
+white = "#ffffff"
+
+[cursor]
+style = { shape = "Block", blinking = "Off" }
+
+[scrolling]
+history = 10000
+multiplier = 3
+
+[terminal]
+osc52 = "CopyPaste"
