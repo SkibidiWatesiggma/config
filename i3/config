@@ -1,0 +1,188 @@
+
+# ==========================================
+#              VOID BLACK
+#           FLOATING ONLY i3
+# ==========================================
+
+# Font
+font pango:monospace 8
+
+# Set keyboard layout to pl
+exec --no-startup-id setxkbmap pl
+
+# Battery monitoring
+exec --no-startup-id batsignal
+
+# Notification daemon
+exec --no-startup-id dunst
+
+# ==========================================
+#               SCREEN LOCK
+# ==========================================
+
+bindsym Mod4+Shift+x exec i3lock -c 000000 -u
+
+# ==========================================
+#             WINDOW DEFAULTS
+# ==========================================
+
+# All new windows float
+for_window [class=".*"] floating enable
+
+# Center new windows
+for_window [class=".*"] move position center
+
+# Borders
+default_floating_border normal
+default_border normal
+
+# Never focus windows just by hovering
+focus_follows_mouse no
+
+# Don't automatically focus windows when they appear
+focus_on_window_activation none
+
+# SUPER + mouse
+floating_modifier Mod4
+
+# ==========================================
+#              	   COLORS
+# ==========================================
+
+client.focused          #222222 #222222 #ffffff #222222 #222222
+client.focused_inactive #111111 #111111 #777777 #111111 #111111
+client.unfocused        #111111 #111111 #666666 #111111 #111111
+client.urgent           #111111 #111111 #ff3333 #ff3333 #111111
+client.placeholder      #111111 #111111 #555555 #111111 #111111
+client.background       #000000
+
+# ==========================================
+#                 I3BAR
+# ==========================================
+
+bar {
+    id void-black
+    status_command ~/.config/i3/status.sh
+    position bottom
+    mode dock
+
+    colors {
+        background #000000
+        statusline #ffffff
+        separator #222222
+
+        focused_workspace  #000000 #000000 #ffffff
+        active_workspace   #000000 #000000 #888888
+        inactive_workspace #000000 #000000 #444444
+        urgent_workspace   #000000 #000000 #ff3333
+        binding_mode       #000000 #000000 #ffffff
+    }
+}
+
+# ==========================================
+#              APPLICATIONS
+# ==========================================
+
+# Terminal
+bindsym Mod4+Return exec alacritty
+
+# BLACK DMENU
+bindsym Mod4+d exec --no-startup-id dmenu_run -nb '#000000' -nf '#ffffff' -sb '#000000' -sf '#ffffff' -fn 'monospace-10'
+
+# Emoji picker
+bindsym Mod4+period exec ~/.config/gazatu.xyz/emoji-picker
+
+# Close window
+bindsym Mod4+Shift+q kill
+
+# ==========================================
+#              AUDIO CONTROLS
+# ==========================================
+
+# Volume control
+bindsym Mod4+equal exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym Mod4+minus exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+
+# Mute / unmute speakers
+bindsym Mod4+BackSpace exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+# Microphone mute / unmute
+bindsym Mod4+Shift+BackSpace exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+# ==========================================
+#              WINDOW MOVEMENT
+# ==========================================
+
+bindsym Mod4+Left move left
+bindsym Mod4+Down move down
+bindsym Mod4+Up move up
+bindsym Mod4+Right move right
+
+bindsym Mod4+j focus next
+bindsym Mod4+k focus prev
+
+# ==========================================
+#              WINDOW RESIZING
+# ==========================================
+
+bindsym Mod4+Control+Left resize shrink width 20 px
+bindsym Mod4+Control+Right resize grow width 20 px
+bindsym Mod4+Control+Up resize shrink height 20 px
+bindsym Mod4+Control+Down resize grow height 20 px
+
+# ==========================================
+#              WINDOW MANAGEMENT
+# ==========================================
+
+bindsym Mod4+f fullscreen toggle
+bindsym Mod4+c move position center
+bindsym Print exec --no-startup-id flameshot gui
+
+# ==========================================
+#              WORKSPACES
+# ==========================================
+
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+# Switch workspace
+bindsym Mod4+1 workspace number $ws1
+bindsym Mod4+2 workspace number $ws2
+bindsym Mod4+3 workspace number $ws3
+bindsym Mod4+4 workspace number $ws4
+bindsym Mod4+5 workspace number $ws5
+bindsym Mod4+6 workspace number $ws6
+bindsym Mod4+7 workspace number $ws7
+bindsym Mod4+8 workspace number $ws8
+bindsym Mod4+9 workspace number $ws9
+bindsym Mod4+0 workspace number $ws10
+
+# Move window to workspace
+bindsym Mod4+Shift+1 move container to workspace number $ws1
+bindsym Mod4+Shift+2 move container to workspace number $ws2
+bindsym Mod4+Shift+3 move container to workspace number $ws3
+bindsym Mod4+Shift+4 move container to workspace number $ws4
+bindsym Mod4+Shift+5 move container to workspace number $ws5
+bindsym Mod4+Shift+6 move container to workspace number $ws6
+bindsym Mod4+Shift+7 move container to workspace number $ws7
+bindsym Mod4+Shift+8 move container to workspace number $ws8
+bindsym Mod4+Shift+9 move container to workspace number $ws9
+bindsym Mod4+Shift+0 move container to workspace number $ws10
+
+# ==========================================
+#              I3 CONTROLS
+# ==========================================
+
+bindsym Mod4+Shift+c reload
+bindsym Mod4+Shift+r restart
+
+bindsym Mod4+Shift+e exec "i3-nagbar -t warning -m 'Exit i3?' -B 'Yes' 'i3-msg exit'"
+
