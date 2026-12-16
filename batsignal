@@ -1,0 +1,35 @@
+# Run in background
+-b
+
+# Battery warning thresholds
+-w
+20
+
+-c
+10
+
+-d
+5
+
+# Check battery every 30 seconds
+-m
+30
+
+# Expire notifications automatically
+-e
+
+# Notify when charging state changes
+-p
+
+# Custom notification messages
+-W
+Battery low: %s%% remaining
+
+-C
+Battery critical: %s%% remaining
+
+-P
+Charger connected
+
+-U
+Running on battery
