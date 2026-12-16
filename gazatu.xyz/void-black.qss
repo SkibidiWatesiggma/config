@@ -1,0 +1,41 @@
+/* VOID BLACK — X11 EMOJI PICKER Based on the original QDarkStyleSheet */
+
+/* QWidget */ QWidget { background-color: transparent; border: 0px solid #222222; padding: 0px; color: #FFFFFF; selection-background-color: #222222; selection-color: #FFFFFF; }
+
+QWidget:disabled { background-color: #111111; color: #666666; selection-background-color: #222222; selection-color: #666666; }
+
+QWidget::item:selected { background-color: #222222; }
+
+QWidget::item:hover { background-color: #222222; color: #FFFFFF; }
+
+/* QMainWindow */ QMainWindow { background-color: #000000; }
+
+QMainWindow::separator { background-color: #222222; border: 0px solid #000000; spacing: 0px; padding: 2px; }
+
+QMainWindow::separator:hover { background-color: #777777; border: 0px solid #222222; }
+
+/* QToolTip */ QToolTip { border: 1px solid #222222; padding: 0px; background-color: #111111; color: #FFFFFF; }
+
+/* QLabel */ QLabel { border: 0px solid #222222; padding: 2px; margin: 0px; color: #FFFFFF; }
+
+QLabel:disabled { background-color: #111111; border: 0px solid #222222; color: #666666; }
+
+/* QLineEdit */ QLineEdit { background-color: #111111; padding-top: 2px; padding-bottom: 2px; padding-left: 5px; padding-right: 5px; border-style: solid; border: 1px solid #222222; border-radius: 0px; color: #FFFFFF;
+
+height: 28px; font-size: 14px; }
+
+QLineEdit:disabled { background-color: #111111; color: #666666; }
+
+QLineEdit:hover { border: 1px solid #777777; color: #FFFFFF; }
+
+QLineEdit:focus { border: 1px solid #FFFFFF; }
+
+QLineEdit:selected { background-color: #222222; color: #FFFFFF; }
+
+/* APPLICATION SPECIFIC CSS */
+
+.EmojiLineEdit { padding: 2px 5px 2px 5px; height: 28px; font-size: 14px; }
+
+.EmojiLabel { padding: 0px; border-radius: 5px; }
+
+.EmojiLabel:hover { background-color: rgba(255, 255, 255, 0.15); }
